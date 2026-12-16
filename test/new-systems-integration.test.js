@@ -9,7 +9,7 @@ const { setupSuggestions } = require('../suggestions');
 const { createStore: createScheduleStore } = require('../scheduled-messages/store');
 const { setupScheduledMessages } = require('../scheduled-messages');
 
-test('all three systems attach to one client and register distinct guild slash commands', async () => {
+test('all three systems attach to one client without registering built-in commands per guild', async () => {
   const previousLogsDb = process.env.LOGS_DB;
   process.env.LOGS_DB = ':memory:';
   const client = new EventEmitter();
@@ -29,8 +29,7 @@ test('all three systems attach to one client and register distinct guild slash c
     assert.equal(client.listenerCount(Events.InteractionCreate), 3);
     client.emit(Events.ClientReady, client);
     await new Promise((resolve) => setImmediate(resolve));
-    assert.deepEqual(registered.map((item) => item.name).sort(), ['scheduled', 'suggestion', 'welcome']);
-    assert.equal(new Set(registered.map((item) => item.name)).size, 3);
+    assert.deepEqual(registered, []);
   } finally {
     welcome.close();
     suggestions.close();

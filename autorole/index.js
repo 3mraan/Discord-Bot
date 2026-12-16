@@ -2,7 +2,7 @@ const { Events, PermissionFlagsBits, MessageFlags } = require('discord.js');
 const { createStore } = require('./store');
 const { createEngine } = require('./engine');
 const { blockReason, dangerousBits } = require('./roles');
-const { command, TYPE_CHOICES } = require('./commands');
+const { TYPE_CHOICES } = require('./commands');
 
 const MAX_RULES = 50;
 const MINUTES = { m: 1, h: 60, d: 1440 };
@@ -140,7 +140,6 @@ function setupAutoRole(client, store = createStore()) {
   const engine = createEngine(store);
   const { onInteraction } = createHandlers(store, engine);
   const log = (err) => console.error('[autorole]', err);
-  const register = (guild) => guild.commands.create(command.toJSON()).catch(log);
 
   let running = false;
   const tick = async () => {
@@ -150,11 +149,9 @@ function setupAutoRole(client, store = createStore()) {
   };
 
   client.once(Events.ClientReady, () => {
-    client.guilds.cache.forEach(register);
     tick();
     setInterval(tick, 30_000);
   });
-  client.on(Events.GuildCreate, register);
   client.on(Events.GuildMemberAdd, (m) => engine.onJoin(m).catch(log));
   client.on(Events.GuildMemberUpdate, (_, m) => engine.onUpdate(m).catch(log));
   client.on(Events.GuildMemberRemove, (m) => {

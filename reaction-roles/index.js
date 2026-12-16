@@ -3,7 +3,6 @@ const {
   ButtonBuilder, ButtonStyle, StringSelectMenuBuilder,
 } = require('discord.js');
 const { createStore } = require('./store');
-const { command } = require('./commands');
 const { dangerousBits } = require('../autorole/roles');
 const { createStore: createLogsStore } = require('../logs/store');
 const { createLogger } = require('../logs/logger');
@@ -353,14 +352,6 @@ function setupReactionRoles(client, store = createStore()) {
   const log = createLogger(logsStore);
   const handlers = createReactionRoleHandlers(store, { log });
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch((error) => console.warn('[reaction-roles]', error.message));
-  const register = safe(async (guild) => {
-    const current = await guild.commands.fetch();
-    const existing = current.find((item) => item.name === command.name);
-    if (existing) await existing.edit(command.toJSON());
-    else await guild.commands.create(command.toJSON());
-  });
-  client.once(Events.ClientReady, () => client.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.InteractionCreate, safe(handlers.onInteraction));
   client.on(Events.GuildRoleDelete, safe(handlers.onRoleDelete));
   return { ...handlers, store, close: () => { store.close(); logsStore.close(); } };

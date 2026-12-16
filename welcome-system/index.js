@@ -3,7 +3,6 @@ const {
 } = require('discord.js');
 const { createWelcomeCard } = require('../welcome');
 const { createStore, DEFAULT_MESSAGE } = require('./store');
-const { command } = require('./commands');
 
 const P = PermissionFlagsBits;
 const REQUIRED_PERMISSIONS = [P.ViewChannel, P.SendMessages, P.AttachFiles];
@@ -163,15 +162,6 @@ function setupWelcomeSystem(client, store = createStore()) {
   const handlers = createWelcomeHandlers(client, store);
   const safe = (label, fn) => (...args) => Promise.resolve().then(() => fn(...args))
     .catch((error) => console.warn(`[welcome] ${label}:`, error.message));
-  const register = safe('command registration failed', async (guild) => {
-    const commands = await guild.commands.fetch();
-    const existing = commands.find((item) => item.name === command.name);
-    if (existing) await existing.edit(command.toJSON());
-    else await guild.commands.create(command.toJSON());
-  });
-
-  client.once(Events.ClientReady, (readyClient) => readyClient.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.GuildMemberAdd, (member) => handlers.sendWelcome(member).catch((error) => {
     console.warn(`[welcome:${member.guild.id}] member event:`, error.message);
   }));

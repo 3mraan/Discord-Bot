@@ -3,7 +3,6 @@ const { createStore: createLogsStore } = require('../logs/store');
 const { createLogger } = require('../logs/logger');
 const { createStore } = require('./store');
 const { createEngine, actionText } = require('./engine');
-const { command } = require('./commands');
 const { MODULES, ACTIONS, INVITE_MODES, MAX_TRUSTED, MAX_DOMAINS, DEFAULT_TIMEOUT } = require('./defaults');
 const { parseDuration, formatDuration, fail, UserError } = require('./util');
 const { cleanDomain } = require('./links');
@@ -219,13 +218,10 @@ function setupAntiNuke(client, store = createStore(), logsStore = createLogsStor
   const { onInteraction } = createHandlers(store, { log, logsStore });
   const warn = (err) => console.warn('[antinuke]', err.message);
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch(warn);
-  const register = safe((guild) => guild.commands.create(command.toJSON()));
 
   client.once(Events.ClientReady, () => {
-    client.guilds.cache.forEach(register);
     setInterval(safe(engine.sweep), 300_000).unref();
   });
-  client.on(Events.GuildCreate, register);
   client.on(Events.InteractionCreate, safe(onInteraction));
   client.on(Events.GuildAuditLogEntryCreate, safe(engine.onAudit));
   client.on(Events.MessageCreate, safe((message) => engine.onMessage(message)));

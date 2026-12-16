@@ -1,6 +1,5 @@
 const { Events, MessageFlags, EmbedBuilder } = require('discord.js');
 const { createStore } = require('./store');
-const { command } = require('./commands');
 const { createStore: createLogsStore } = require('../logs/store');
 const { createLogger } = require('../logs/logger');
 
@@ -248,14 +247,6 @@ function setupAutoReplies(client, store = createStore()) {
   const log = createLogger(logsStore);
   const handlers = createAutoReplyHandlers(store, { log });
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch((error) => console.warn('[auto-replies]', error.message));
-  const register = safe(async (guild) => {
-    const current = await guild.commands.fetch();
-    const existing = current.find((item) => item.name === command.name);
-    if (existing) await existing.edit(command.toJSON());
-    else await guild.commands.create(command.toJSON());
-  });
-  client.once(Events.ClientReady, () => client.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.InteractionCreate, safe(handlers.onInteraction));
   client.on(Events.MessageCreate, safe(handlers.onMessage));
   return { ...handlers, store, close: () => { store.close(); logsStore.close(); } };

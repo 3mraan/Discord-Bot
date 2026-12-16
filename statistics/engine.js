@@ -2,7 +2,6 @@ const {
   Events, ChannelType, OverwriteType, PermissionFlagsBits: P, MessageFlags,
 } = require('discord.js');
 const { createStore } = require('./store');
-const { command } = require('./commands');
 const { METRICS, METRIC_TYPES, getMetricValue, renderChannelName } = require('./metrics');
 const { createStore: createLogsStore } = require('../logs/store');
 const { createLogger } = require('../logs/logger');
@@ -405,21 +404,15 @@ function setupStatistics(client, store = createStore(), { log, presenceEnabled =
   const handlers = createStatisticsHandlers(store, { log: logger, presenceEnabled });
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args))
     .catch((error) => console.warn('[statistics]', error.message));
-  const register = safe(async (guild) => {
-    const current = await guild.commands.fetch();
-    const existing = current.find((item) => item.name === command.name);
-    if (existing) await existing.edit(command.toJSON());
-    else await guild.commands.create(command.toJSON());
-  });
   const start = safe((guild) => {
     handlers.seedJoinHistory(guild);
     handlers.startGuild(guild);
   });
 
   client.once(Events.ClientReady, (readyClient) => {
-    readyClient.guilds.cache.forEach((guild) => { register(guild); start(guild); });
+    readyClient.guilds.cache.forEach((guild) => start(guild));
   });
-  client.on(Events.GuildCreate, (guild) => { register(guild); start(guild); });
+  client.on(Events.GuildCreate, (guild) => start(guild));
   client.on(Events.GuildDelete, (guild) => handlers.stopGuild(guild.id));
   client.on(Events.InteractionCreate, safe(handlers.onInteraction));
   client.on(Events.GuildMemberAdd, safe((member) => {

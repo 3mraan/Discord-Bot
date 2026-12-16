@@ -6,6 +6,8 @@
 4. انسخ `.env.example` باسم `.env` وضع `DISCORD_TOKEN` فقط؛ إعداد روم الترحيب يتم لكل سيرفر من Discord.
 5. شغّل: `npm install` ثم `npm start` (Node 22.13 أو أحدث).
 
+تُسجّل أوامر Slash المدمجة عالميًا عند التشغيل، ولا تحتاج إلى إعداد `GUILD_ID`. إذا لم تظهر الأوامر لشخص، يكتب `/sync` داخل سيرفر البوت لإعادة مزامنتها، ثم يعيد فتح قائمة الأوامر.
+
 لإعداد الترحيب استخدم `/welcome setchannel` ثم `/welcome enable`؛ للاختبار استخدم `/welcome preview` أو `/welcome test`.
 لتغيير مكان أو حجم الاسم والصورة: عدّل `CONFIG` في `welcome.js`.
 

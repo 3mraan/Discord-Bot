@@ -1,4 +1,5 @@
 const { SlashCommandBuilder, InteractionContextType } = require('discord.js');
+const { command: syncCommand } = require('../sync/commands');
 const { command: antiNukeCommand } = require('../antinuke/commands');
 const { command: autoReplyCommand } = require('../auto-replies/commands');
 const { command: autoRoleCommand } = require('../autorole/commands');
@@ -26,6 +27,7 @@ const command = new SlashCommandBuilder()
 
 const commandGroups = [
   { name: 'المساعدة', commands: [command] },
+  { name: 'مزامنة الأوامر', commands: [syncCommand] },
   { name: 'الترحيب والمغادرة', commands: [welcomeCommand, leaveCommand] },
   {
     name: 'الإدارة والحماية',

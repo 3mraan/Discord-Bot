@@ -21,6 +21,7 @@ const { setupUtilities } = require('./utilities');
 const { setupSuggestions } = require('./suggestions');
 const { setupScheduledMessages } = require('./scheduled-messages');
 const { setupHelp } = require('./help');
+const { setupSync } = require('./sync');
 
 const { DISCORD_TOKEN } = process.env;
 const enablePresenceIntent = process.env.ENABLE_PRESENCE_INTENT === 'true';
@@ -64,5 +65,6 @@ setupUtilities(client);
 setupSuggestions(client);
 setupScheduledMessages(client);
 setupHelp(client);
+setupSync(client);
 
 client.login(DISCORD_TOKEN);

@@ -5,9 +5,11 @@ const { createStore } = require('./store');
 const { command } = require('./commands');
 const { createStore: createLogsStore } = require('../logs/store');
 const { createLogger } = require('../logs/logger');
+const { globalCommands } = require('../slash-commands');
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const NAME = /^[a-z0-9][a-z0-9_-]{0,31}$/;
+const GLOBAL_COMMAND_NAMES = new Set(globalCommands.map((definition) => definition.name));
 const expected = (message) => Object.assign(new Error(message), { expected: true });
 
 function validateName(value) {
@@ -443,6 +445,7 @@ function createCustomCommandHandlers(store = createStore(), {
 
 function createRegistry(store) {
   async function assertAvailable(guild, name, excludeId) {
+    if (GLOBAL_COMMAND_NAMES.has(name)) throw expected(`الاسم /${name} مستخدم بالفعل بأمر Slash مدمج.`);
     if (!guild.commands?.fetch) return true;
     const current = await guild.commands.fetch();
     const collision = current.find((item) => item.name === name && item.id !== excludeId);
@@ -450,6 +453,7 @@ function createRegistry(store) {
     return true;
   }
   async function sync(guild, rule) {
+    if (GLOBAL_COMMAND_NAMES.has(rule.name)) throw expected(`الاسم /${rule.name} مستخدم بالفعل بأمر Slash مدمج.`);
     const manager = guild.commands;
     const current = await manager.fetch();
     let existing = rule.platformCommandId ? current.get(rule.platformCommandId) : null;
@@ -476,18 +480,6 @@ function createRegistry(store) {
   return { assertAvailable, sync, remove };
 }
 
-async function registerManagerCommand(guild) {
-  const current = await guild.commands.fetch();
-  const existing = current.find((item) => item.name === command.name);
-  if (existing) {
-    if (existing.description !== command.description) return false;
-    await guild.commands.edit(existing.id, command.toJSON());
-    return true;
-  }
-  await guild.commands.create(command.toJSON());
-  return true;
-}
-
 function setupCustomCommands(client, store = createStore()) {
   const logsStore = createLogsStore();
   const log = createLogger(logsStore);
@@ -496,8 +488,6 @@ function setupCustomCommands(client, store = createStore()) {
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch((error) => console.warn('[custom-commands]', error.message));
   const register = safe(async (guild) => {
     store.ensureGuild(guild.id);
-    const managerRegistered = await registerManagerCommand(guild);
-    if (!managerRegistered) console.warn(`[custom-commands] ${guild.id}: /${command.name} مستخدم بأمر آخر؛ تعذر تسجيل إدارة الأوامر المخصصة.`);
     for (const rule of store.listCommands(guild.id)) {
       if (rule.enabled) await registry.sync(guild, rule);
       else if (rule.platformCommandId) {
@@ -513,4 +503,4 @@ function setupCustomCommands(client, store = createStore()) {
   return { ...handlers, registry, close: () => { store.close(); logsStore.close(); } };
 }
 
-module.exports = { setupCustomCommands, createCustomCommandHandlers, createRegistry, registerManagerCommand, commandJSON, validateName };
+module.exports = { setupCustomCommands, createCustomCommandHandlers, createRegistry, commandJSON, validateName };

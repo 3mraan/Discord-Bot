@@ -35,15 +35,6 @@ function setupHelp(client) {
   const handlers = createHelpHandlers();
   const safe = (label, fn) => (...args) => Promise.resolve().then(() => fn(...args))
     .catch((error) => console.warn(`[help] ${label}:`, error?.message || error));
-  const register = safe('command registration failed', async (guild) => {
-    const registered = await guild.commands.fetch();
-    const existing = registered.find((item) => item.name === command.name);
-    if (existing) await guild.commands.edit(existing.id, command.toJSON());
-    else await guild.commands.create(command.toJSON());
-  });
-
-  client.once(Events.ClientReady, (readyClient) => readyClient.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.InteractionCreate, safe('interaction failed', handlers.onInteraction));
   return handlers;
 }

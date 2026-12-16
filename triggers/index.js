@@ -4,7 +4,7 @@ const {
 const { createStore } = require('./store');
 const { createEngine, normalize } = require('./engine');
 const { blockReason, dangerousBits } = require('../autorole/roles');
-const { command, TYPES } = require('./commands');
+const { TYPES } = require('./commands');
 
 const MAX_RULES = 50;
 const LINK = /channels\/(\d+)\/(\d+)\/(\d+)/;
@@ -123,21 +123,18 @@ function setupRoleTriggers(client, store = createStore()) {
   const { onInteraction } = createHandlers(store, engine);
   const log = (err) => console.error('[triggers]', err);
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch(log);
-  const register = safe(async (guild) => {
-    await guild.commands.create(command.toJSON());
-    await engine.cacheInvites(guild);
-  });
+  const cacheInvites = safe((guild) => engine.cacheInvites(guild));
 
   let running = false;
   client.once(Events.ClientReady, () => {
-    client.guilds.cache.forEach(register);
+    client.guilds.cache.forEach(cacheInvites);
     setInterval(async () => {
       if (running) return;
       running = true;
       try { await engine.voiceTick(client); } catch (err) { log(err); } finally { running = false; }
     }, 60_000);
   });
-  client.on(Events.GuildCreate, register);
+  client.on(Events.GuildCreate, cacheInvites);
   client.on(Events.MessageCreate, safe(engine.onMessage));
   client.on(Events.MessageReactionAdd, safe((r, u) => engine.onReaction(r, u, true)));
   client.on(Events.MessageReactionRemove, safe((r, u) => engine.onReaction(r, u, false)));

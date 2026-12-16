@@ -5,7 +5,6 @@ const {
 const { createStore } = require('./store');
 const { createEngine } = require('./engine');
 const { renderCaptcha, randomCode } = require('./captcha');
-const { command } = require('./commands');
 const { blockReason, dangerousBits } = require('../autorole/roles');
 const { addGate } = require('../gate');
 
@@ -193,10 +192,6 @@ function setupVerification(client, store = createStore()) {
   addGate(engine.gate);
   const log = (err) => console.error('[verify]', err);
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch(log);
-  const register = safe((guild) => guild.commands.create(command.toJSON()));
-
-  client.once(Events.ClientReady, () => client.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.GuildMemberAdd, safe((m) => { store.onLeave(m.guild.id, m.id); return engine.giveUnverified(m); }));
   client.on(Events.GuildMemberUpdate, safe((old, m) => (old.pending && !m.pending ? engine.giveUnverified(m) : null)));
   client.on(Events.GuildMemberRemove, safe((m) => store.onLeave(m.guild.id, m.id)));

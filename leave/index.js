@@ -1,7 +1,6 @@
 const { AttachmentBuilder, Events, PermissionFlagsBits, MessageFlags } = require('discord.js');
 const { createStore, DEFAULT_MESSAGE } = require('./store');
 const { createLeaveCard } = require('./card');
-const { command } = require('./commands');
 
 const NEEDED = [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.AttachFiles];
 
@@ -115,12 +114,6 @@ function createHandlers(store) {
 
 function setupLeaveSystem(client, store = createStore()) {
   const { onMemberRemove, onInteraction } = createHandlers(store);
-  // create بيضيف أو يحدّث /leave بس، من غير ما يمسح أوامر تانية
-  const register = (guild) => guild.commands.create(command.toJSON())
-    .catch((err) => console.error(`[leave] فشل تسجيل الأمر في ${guild.id}:`, err));
-
-  client.once(Events.ClientReady, () => client.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.GuildMemberRemove, (member) => {
     onMemberRemove(member).catch((err) => console.error('[leave] error:', err));
   });

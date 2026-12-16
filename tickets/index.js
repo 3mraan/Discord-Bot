@@ -3,7 +3,6 @@ const {
   EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, AttachmentBuilder,
 } = require('discord.js');
 const { createStore } = require('./store');
-const { command } = require('./commands');
 const { createStore: createLogsStore } = require('../logs/store');
 const { createLogger } = require('../logs/logger');
 
@@ -599,14 +598,6 @@ function setupTickets(client, store = createStore()) {
   const log = createLogger(loggerStore);
   const handlers = createTicketHandlers(store, { log });
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch((error) => console.warn('[tickets]', error.message));
-  const register = safe(async (guild) => {
-    const current = await guild.commands.fetch();
-    const existing = current.find((item) => item.name === command.name);
-    if (existing) await existing.edit(command.toJSON());
-    else await guild.commands.create(command.toJSON());
-  });
-  client.once(Events.ClientReady, () => client.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.InteractionCreate, safe(handlers.onInteraction));
   return { ...handlers, store, close: () => { store.close(); loggerStore.close(); } };
 }

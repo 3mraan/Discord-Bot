@@ -7,7 +7,7 @@ function builder() {
   const make = (target = {}) => new Proxy(target, {
     get(obj, prop) {
       if (prop === 'toJSON') return () => obj;
-      if (['addSubcommand', 'addStringOption', 'addIntegerOption', 'addBooleanOption', 'addChannelOption', 'addRoleOption', 'addUserOption'].includes(prop)) {
+      if (['addSubcommand', 'addSubcommandGroup', 'addStringOption', 'addIntegerOption', 'addBooleanOption', 'addChannelOption', 'addRoleOption', 'addUserOption', 'addAttachmentOption'].includes(prop)) {
         return (fn) => { const child = make({}); fn(child); obj.options ||= []; obj.options.push(child); return proxy; };
       }
       if (prop === 'addChoices' || prop === 'addChannelTypes') return (...args) => { obj[prop] = args; return proxy; };
@@ -39,7 +39,7 @@ const load = Module._load;
 Module._load = function (request, ...rest) { return request === 'discord.js' ? stub : load.call(this, request, ...rest); };
 
 const { createStore } = require('../custom-commands/store');
-const { createCustomCommandHandlers, createRegistry, registerManagerCommand, commandJSON, validateName } = require('../custom-commands');
+const { createCustomCommandHandlers, createRegistry, commandJSON, validateName } = require('../custom-commands');
 const { command } = require('../custom-commands/commands');
 
 function setup() {
@@ -222,24 +222,16 @@ test('registers custom slash commands without overwriting built-in commands', as
   x.store.close();
 });
 
-test('registers the `/custom` management Slash command and refuses an unrelated name collision', async () => {
-  const collection = new Map();
-  collection.find = (fn) => [...collection.values()].find(fn);
-  const edits = [];
-  const manager = {
-    fetch: async () => collection,
-    create: async (data) => { const item = { ...data, id: 'manager-id' }; collection.set(item.id, item); return item; },
-    edit: async (id, data) => { edits.push(id); const item = { ...data, id }; collection.set(id, item); return item; },
-  };
-  const guild = { commands: manager };
-  assert.equal(await registerManagerCommand(guild), true);
-  assert.equal(collection.get('manager-id').name, 'custom');
-  assert.equal(await registerManagerCommand(guild), true);
-  assert.deepEqual(edits, ['manager-id']);
-  collection.delete('manager-id');
-  collection.set('foreign-id', { id: 'foreign-id', name: 'custom', description: 'Other integration' });
-  assert.equal(await registerManagerCommand(guild), false);
-  assert.deepEqual(edits, ['manager-id']);
+test('custom slash commands cannot reuse a globally registered built-in name', async () => {
+  const x = setup();
+  const registry = createRegistry(x.store);
+  await assert.rejects(() => registry.assertAvailable(x.guild, 'help'), /مستخدم بالفعل بأمر Slash مدمج/);
+  const rule = x.store.createCommand(x.guild.id, {
+    name: 'help', description: 'Help', responseText: 'Help text', responseType: 'text', inputType: 'none', enabled: true,
+  });
+  const guild = { ...x.guild, commands: { fetch: async () => new Map() } };
+  await assert.rejects(() => registry.sync(guild, rule), /مستخدم بالفعل بأمر Slash مدمج/);
+  x.store.close();
 });
 
 test('management slash schema includes all requested control operations', () => {

@@ -733,19 +733,17 @@ test('الجاهزية: تنبيه لنقص الصلاحيات وتعطل الل
 });
 
 // ───────────── الربط بالبوت ─────────────
-test('setupAntiNuke يسجل الأحداث المطلوبة والأمر', async () => {
+test('setupAntiNuke يسجل أحداث الحماية دون تسجيل أمر خاص بالسيرفر', async () => {
   const handlers = {};
   const client = {
     once: (e, f) => { handlers[e] = f; }, on: (e, f) => { handlers[e] = f; },
     guilds: { cache: new Map() },
   };
-  const registered = [];
   setupAntiNuke(client, createStore(':memory:'), { get: () => ({}) }, async () => true);
-  for (const e of ['ClientReady', 'GuildCreate', 'InteractionCreate', 'GuildAuditLogEntryCreate', 'MessageCreate', 'MessageUpdate']) {
+  for (const e of ['ClientReady', 'InteractionCreate', 'GuildAuditLogEntryCreate', 'MessageCreate', 'MessageUpdate']) {
     assert.strictEqual(typeof handlers[e], 'function', e);
   }
-  await handlers.GuildCreate({ commands: { create: async (c) => registered.push(c.name) } });
-  assert.deepStrictEqual(registered, ['antinuke']);
+  assert.equal(handlers.GuildCreate, undefined);
   // خطأ داخل أي معالج لا يرمي للخارج
   await assert.doesNotReject(async () => handlers.GuildAuditLogEntryCreate(null, null));
   await assert.doesNotReject(async () => handlers.MessageCreate({ guild: { id: 'g', get ownerId() { throw new Error('boom'); } }, author: { id: 'u' } }));

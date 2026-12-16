@@ -2,7 +2,6 @@ const {
   Events, PermissionFlagsBits: P, MessageFlags, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle,
 } = require('discord.js');
 const { createStore } = require('./store');
-const { command } = require('./commands');
 const { drawWinners, parseDuration } = require('./draw');
 const { createStore: createLogsStore } = require('../logs/store');
 const { createLogger } = require('../logs/logger');
@@ -319,19 +318,10 @@ function setupGiveaways(client, store = createStore()) {
   const log = createLogger(logsStore);
   const handlers = createGiveawayHandlers(store, { log });
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch((error) => console.warn('[giveaways]', error.message));
-  const register = safe(async (guild) => {
-    const current = await guild.commands.fetch();
-    const existing = current.find((item) => item.name === command.name);
-    if (existing) await existing.edit(command.toJSON());
-    else await guild.commands.create(command.toJSON());
-  });
   client.once(Events.ClientReady, (readyClient) => {
-    readyClient.guilds.cache.forEach((guild) => {
-      register(guild);
-      safe(handlers.recoverGuild)(guild);
-    });
+    readyClient.guilds.cache.forEach((guild) => safe(handlers.recoverGuild)(guild));
   });
-  client.on(Events.GuildCreate, (guild) => { register(guild); safe(handlers.recoverGuild)(guild); });
+  client.on(Events.GuildCreate, (guild) => safe(handlers.recoverGuild)(guild));
   client.on(Events.InteractionCreate, safe(handlers.onInteraction));
   const timer = setInterval(() => {
     for (const giveaway of store.listActive()) {

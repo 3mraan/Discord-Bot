@@ -10,8 +10,9 @@ test('تعريف /help وقائمة الأوامر تغطي الأنظمة ال�
 
   const names = commandGroups.flatMap((group) => group.commands.map((definition) => definition.toJSON().name));
   assert.equal(new Set(names).size, names.length, 'يجب ألا يظهر الأمر أكثر من مرة');
-  assert.equal(names.length, 35, 'تشمل القائمة 34 أمرًا حاليًا بالإضافة إلى /help');
+  assert.equal(names.length, 36, 'تشمل القائمة جميع الأوامر الحالية بما فيها /sync');
   assert.ok(names.includes('welcome'));
+  assert.ok(names.includes('sync'));
   assert.ok(names.includes('tickets'));
   assert.ok(names.includes('warn'));
   assert.ok(names.includes('معلومات'));

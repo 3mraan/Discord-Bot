@@ -449,18 +449,6 @@ function makeHandlers({ clock = () => Date.now(), fetchStatus = fetchDiscordStat
 function setupUtilities(client) {
   const handlers = makeHandlers();
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch((error) => console.warn('[utilities]', error?.message || error));
-  const registerOne = safe(async (guild, definition) => {
-    const current = await guild.commands.fetch();
-    const existing = current.find((item) => item.name === definition.name);
-    if (existing) await guild.commands.edit(existing.id, definition.toJSON());
-    else await guild.commands.create(definition.toJSON());
-  });
-  const register = (guild) => {
-    registerOne(guild, command);
-    registerOne(guild, adminCommand);
-  };
-  client.once(Events.ClientReady, (readyClient) => readyClient.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.InteractionCreate, safe(handlers.onInteraction));
   return handlers;
 }

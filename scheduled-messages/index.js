@@ -1,6 +1,5 @@
 const { Events, PermissionFlagsBits: P, MessageFlags, EmbedBuilder } = require('discord.js');
 const { createStore } = require('./store');
-const { command } = require('./commands');
 const { createStore: createLogsStore } = require('../logs/store');
 const { createLogger } = require('../logs/logger');
 
@@ -321,17 +320,11 @@ function setupScheduledMessages(client, store = createStore()) {
   const log = createLogger(logsStore);
   const handlers = createScheduledMessageHandlers(store, { log });
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch((error) => console.warn('[scheduled-messages]', error.message));
-  const register = safe(async (guild) => {
-    const current = await guild.commands.fetch();
-    const existing = current.find((item) => item.name === command.name);
-    if (existing) await existing.edit(command.toJSON());
-    else await guild.commands.create(command.toJSON());
-  });
   const readyGuild = safe(async (guild) => { await handlers.recoverGuild(guild); });
   client.once(Events.ClientReady, (readyClient) => {
-    readyClient.guilds.cache.forEach((guild) => { register(guild); readyGuild(guild); });
+    readyClient.guilds.cache.forEach((guild) => { readyGuild(guild); });
   });
-  client.on(Events.GuildCreate, (guild) => { register(guild); readyGuild(guild); });
+  client.on(Events.GuildCreate, (guild) => { readyGuild(guild); });
   client.on(Events.InteractionCreate, safe(handlers.onInteraction));
   const timer = setInterval(() => {
     for (const guild of client.guilds.cache.values()) safe(() => handlers.processGuild(guild))();

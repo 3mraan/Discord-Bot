@@ -331,9 +331,6 @@ function setupModeration(client, store = createStore(), log = createLogger(creat
   const { onInteraction, tick } = createHandlers(store, log);
   const warn = (err) => console.warn('[moderation]', err.message);
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch(warn);
-  const register = safe(async (guild) => {
-    for (const command of commands) await guild.commands.create(command.toJSON());
-  });
   let running = false;
   const run = safe(async () => {
     if (running) return;
@@ -342,11 +339,9 @@ function setupModeration(client, store = createStore(), log = createLogger(creat
   });
 
   client.once(Events.ClientReady, () => {
-    client.guilds.cache.forEach(register);
     run();
     setInterval(run, 30_000);
   });
-  client.on(Events.GuildCreate, register);
   client.on(Events.InteractionCreate, safe(onInteraction));
   client.on(Events.GuildBanRemove, safe((ban) => store.dropTempBan(ban.guild.id, ban.user.id)));
   client.on(Events.ChannelDelete, safe((channel) => channel.guild && store.dropChannel(channel.guild.id, channel.id)));

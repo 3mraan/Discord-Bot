@@ -3,7 +3,6 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { Events, PermissionFlagsBits: P, MessageFlags, AttachmentBuilder } = require('discord.js');
 const { createStore } = require('./store');
-const { command } = require('./commands');
 const { buildRankCard } = require('./card');
 const { blockReason } = require('../autorole/roles');
 const { checkGates } = require('../gate');
@@ -341,9 +340,6 @@ function setupLevels(client, store = createStore()) {
   const log = createLogger(logsStore);
   const engine = createEngine(store, { log });
   const logError = (err) => console.error('[levels]', err?.stack || err);
-  const register = (guild) => guild.commands.create(command.toJSON()).catch(logError);
-  client.once(Events.ClientReady, () => client.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.MessageCreate, (message) => engine.onMessage(message).catch(logError));
   client.on(Events.InteractionCreate, (interaction) => engine.handleInteraction(interaction).catch(async (err) => {
     logError(err);

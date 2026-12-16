@@ -4,7 +4,6 @@ const { createLogger } = require('./logger');
 const { createAudit } = require('./audit');
 const { createEvents } = require('./events');
 const { build, fetchChannel, isPublic, BOT_NEEDS } = require('./setup');
-const { command } = require('./commands');
 const { TYPES } = require('./types');
 
 const EVENT_KEYS = {
@@ -123,10 +122,6 @@ function setupLogging(client, store = createStore()) {
   const { onInteraction } = createHandlers(store, log);
   const fail = (err) => console.warn('[logs]', err.message);
   const safe = (fn) => (...args) => Promise.resolve().then(() => fn(...args)).catch(fail);
-  const register = safe((guild) => guild.commands.create(command.toJSON()));
-
-  client.once(Events.ClientReady, () => client.guilds.cache.forEach(register));
-  client.on(Events.GuildCreate, register);
   client.on(Events.InteractionCreate, safe(onInteraction));
   client.on(Events.GuildAuditLogEntryCreate, safe(audit.record));
   // أسماء الأحداث في events.js هي نفس أسماء discord.js
