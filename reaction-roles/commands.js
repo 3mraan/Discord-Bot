@@ -1,0 +1,55 @@
+const { SlashCommandBuilder, InteractionContextType, ChannelType } = require('discord.js');
+
+const panelId = (o) => o.setName('panel_id').setDescription('رقم اللوحة').setRequired(true).setMinValue(1);
+const channel = (o) => o.setName('channel').setDescription('الروم النصية').setRequired(false).addChannelTypes(ChannelType.GuildText);
+
+const command = new SlashCommandBuilder()
+  .setName('reactionroles')
+  .setDescription('إنشاء وإدارة لوحات الرتب التفاعلية')
+  .setContexts(InteractionContextType.Guild)
+  .addSubcommandGroup((g) => g.setName('panels').setDescription('إنشاء وإدارة لوحات الرتب')
+    .addSubcommand((s) => s.setName('create').setDescription('إنشاء لوحة رتب جديدة')
+      .addStringOption((o) => o.setName('name').setDescription('اسم داخلي للوحة').setRequired(true).setMaxLength(80))
+      .addStringOption((o) => o.setName('title').setDescription('عنوان Embed').setRequired(true).setMaxLength(256))
+      .addStringOption((o) => o.setName('description').setDescription('وصف Embed').setRequired(true).setMaxLength(3000))
+      .addStringOption((o) => o.setName('color').setDescription('لون HEX مثل #5865F2').setMaxLength(7))
+      .addStringOption((o) => o.setName('mode').setDescription('طريقة الاختيار').addChoices(
+        { name: 'أزرار', value: 'buttons' }, { name: 'قائمة اختيار', value: 'select' }))
+      .addIntegerOption((o) => o.setName('max_roles').setDescription('أقصى رتب يختارها العضو (1–25)').setMinValue(1).setMaxValue(25)))
+    .addSubcommand((s) => s.setName('edit').setDescription('تعديل إعدادات لوحة')
+      .addIntegerOption(panelId)
+      .addStringOption((o) => o.setName('name').setDescription('الاسم الجديد').setMaxLength(80))
+      .addStringOption((o) => o.setName('title').setDescription('عنوان Embed الجديد').setMaxLength(256))
+      .addStringOption((o) => o.setName('description').setDescription('وصف Embed الجديد').setMaxLength(3000))
+      .addStringOption((o) => o.setName('color').setDescription('لون HEX مثل #5865F2').setMaxLength(7))
+      .addStringOption((o) => o.setName('mode').setDescription('طريقة الاختيار').addChoices(
+        { name: 'أزرار', value: 'buttons' }, { name: 'قائمة اختيار', value: 'select' }))
+      .addIntegerOption((o) => o.setName('max_roles').setDescription('أقصى رتب يختارها العضو (1–25)').setMinValue(1).setMaxValue(25)))
+    .addSubcommand((s) => s.setName('send').setDescription('إرسال اللوحة إلى روم')
+      .addIntegerOption(panelId).addChannelOption(channel))
+    .addSubcommand((s) => s.setName('update').setDescription('تحديث اللوحة المنشورة')
+      .addIntegerOption(panelId))
+    .addSubcommand((s) => s.setName('delete').setDescription('حذف اللوحة ورسالتها')
+      .addIntegerOption(panelId))
+    .addSubcommand((s) => s.setName('list').setDescription('عرض اللوحات والرتب المرتبطة بها')))
+  .addSubcommandGroup((g) => g.setName('roles').setDescription('إضافة الرتب إلى اللوحات وإزالتها')
+    .addSubcommand((s) => s.setName('add').setDescription('إضافة رتبة إلى لوحة')
+      .addIntegerOption(panelId)
+      .addRoleOption((o) => o.setName('role').setDescription('اختر الرتبة من القائمة').setRequired(true))
+      .addStringOption((o) => o.setName('name').setDescription('اسم الرتبة في اللوحة').setRequired(true).setMaxLength(80))
+      .addStringOption((o) => o.setName('label').setDescription('النص على الزر/في القائمة').setRequired(true).setMaxLength(80))
+      .addStringOption((o) => o.setName('description').setDescription('وصف مختصر للرتبة').setMaxLength(100))
+      .addStringOption((o) => o.setName('emoji').setDescription('رمز تعبيري اختياري').setMaxLength(100))
+      .addStringOption((o) => o.setName('exclusive_group').setDescription('مجموعة حصرية؛ رتب المجموعة لا تجتمع').setMaxLength(32))
+      .addBooleanOption((o) => o.setName('allow_admin').setDescription('موافقة صريحة من المالك على رتبة إدارية')))
+    .addSubcommand((s) => s.setName('remove').setDescription('حذف رتبة من لوحة')
+      .addIntegerOption(panelId)
+      .addRoleOption((o) => o.setName('role').setDescription('اختر الرتبة').setRequired(true)))
+    .addSubcommand((s) => s.setName('list').setDescription('عرض الرتب وإعداداتها في لوحة')
+      .addIntegerOption(panelId)))
+  .addSubcommandGroup((g) => g.setName('system').setDescription('تشغيل نظام الرتب التفاعلية وإيقافه')
+    .addSubcommand((s) => s.setName('enable').setDescription('تشغيل النظام'))
+    .addSubcommand((s) => s.setName('disable').setDescription('إيقاف النظام دون حذف اللوحات'))
+    .addSubcommand((s) => s.setName('status').setDescription('عرض حالة النظام واللوحات')));
+
+module.exports = { command };

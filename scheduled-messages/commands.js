@@ -1,0 +1,43 @@
+const { SlashCommandBuilder, InteractionContextType, ChannelType, PermissionFlagsBits } = require('discord.js');
+
+const jobId = (option) => option.setName('job_id').setDescription('رقم الرسالة المجدولة').setRequired(true).setMinValue(1);
+const localDateTime = (option) => option.setName('date_time').setDescription('التاريخ والوقت المحليان: YYYY-MM-DD HH:mm').setMaxLength(16);
+const command = new SlashCommandBuilder()
+  .setName('scheduled')
+  .setDescription('إنشاء وإدارة الرسائل المجدولة')
+  .setContexts(InteractionContextType.Guild)
+  .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
+  .addSubcommand((sub) => sub.setName('create').setDescription('إنشاء رسالة مجدولة')
+    .addChannelOption((option) => option.setName('channel').setDescription('الروم التي ستُنشر فيها الرسالة').setRequired(true)
+      .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement))
+    .addStringOption((option) => localDateTime(option).setRequired(true))
+    .addStringOption((option) => option.setName('recurrence').setDescription('التكرار').setRequired(true)
+      .addChoices({ name: 'مرة واحدة', value: 'once' }, { name: 'يومي', value: 'daily' }, { name: 'أسبوعي', value: 'weekly' }, { name: 'شهري', value: 'monthly' }))
+    .addStringOption((option) => option.setName('text').setDescription('نص الرسالة (اختياري عند استخدام Embed)').setMaxLength(2000))
+    .addStringOption((option) => option.setName('title').setDescription('عنوان Embed اختياري').setMaxLength(256))
+    .addStringOption((option) => option.setName('description').setDescription('وصف Embed اختياري').setMaxLength(4096))
+    .addStringOption((option) => option.setName('color').setDescription('لون HEX مثل #5865F2').setMaxLength(7))
+    .addStringOption((option) => option.setName('end_date').setDescription('آخر تاريخ محلي شامل: YYYY-MM-DD').setMaxLength(10)))
+  .addSubcommand((sub) => sub.setName('edit').setDescription('تعديل رسالة مجدولة')
+    .addIntegerOption(jobId)
+    .addChannelOption((option) => option.setName('channel').setDescription('الروم الجديدة').addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement))
+    .addStringOption(localDateTime)
+    .addStringOption((option) => option.setName('recurrence').setDescription('التكرار الجديد')
+      .addChoices({ name: 'مرة واحدة', value: 'once' }, { name: 'يومي', value: 'daily' }, { name: 'أسبوعي', value: 'weekly' }, { name: 'شهري', value: 'monthly' }))
+    .addStringOption((option) => option.setName('text').setDescription('نص الرسالة الجديد').setMaxLength(2000))
+    .addStringOption((option) => option.setName('title').setDescription('عنوان Embed الجديد').setMaxLength(256))
+    .addStringOption((option) => option.setName('description').setDescription('وصف Embed الجديد').setMaxLength(4096))
+    .addStringOption((option) => option.setName('color').setDescription('لون HEX مثل #5865F2').setMaxLength(7))
+    .addStringOption((option) => option.setName('end_date').setDescription('آخر تاريخ محلي شامل: YYYY-MM-DD').setMaxLength(10))
+    .addBooleanOption((option) => option.setName('clear_embed').setDescription('إزالة العنوان والوصف المخصصين'))
+    .addBooleanOption((option) => option.setName('clear_end_date').setDescription('إزالة تاريخ نهاية التكرار')))
+  .addSubcommand((sub) => sub.setName('delete').setDescription('حذف رسالة مجدولة').addIntegerOption(jobId))
+  .addSubcommand((sub) => sub.setName('list').setDescription('عرض الرسائل المجدولة'))
+  .addSubcommand((sub) => sub.setName('upcoming').setDescription('عرض المواعيد القادمة'))
+  .addSubcommand((sub) => sub.setName('details').setDescription('عرض تفاصيل رسالة مجدولة وسجل إرسالها').addIntegerOption(jobId))
+  .addSubcommand((sub) => sub.setName('pause').setDescription('إيقاف رسالة مؤقتًا').addIntegerOption(jobId))
+  .addSubcommand((sub) => sub.setName('resume').setDescription('استئناف رسالة متوقفة').addIntegerOption(jobId))
+  .addSubcommand((sub) => sub.setName('timezone').setDescription('ضبط المنطقة الزمنية للسيرفر')
+    .addStringOption((option) => option.setName('timezone').setDescription('اسم IANA مثل Asia/Riyadh أو America/New_York').setRequired(true).setMaxLength(64)));
+
+module.exports = { command };
