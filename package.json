@@ -1,5 +1,5 @@
 {
-  "name": "pmc-welcome-bot",
+  "name": "discord-management-bot",
   "version": "1.0.0",
   "private": true,
   "main": "index.js",

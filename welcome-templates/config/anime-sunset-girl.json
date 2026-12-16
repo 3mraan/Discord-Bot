@@ -1,0 +1,55 @@
+{
+  "id": "anime-sunset-girl",
+  "order": 17,
+  "name": "Anime Sunset (Girl)",
+  "nameAr": "أنمي الغروب - فتاة",
+  "category": "general",
+  "image": "assets/templates/general/anime-sunset-girl.jpg",
+  "sourceFile": "795970739_1797444309068486.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 474,
+    "centerY": 1072,
+    "width": 580,
+    "height": 580,
+    "shape": "circle",
+    "background": "#a9a3ad"
+  },
+  "username": {
+    "x": 140,
+    "y": 568,
+    "width": 860,
+    "height": 168,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Lora",
+      "weight": "Bold Italic",
+      "file": "fonts/templates/Lora-Italic-Variable.ttf"
+    },
+    "arabic": {
+      "family": "FreeSerif",
+      "weight": "Bold",
+      "file": "fonts/templates/FreeSerifBold.ttf"
+    },
+    "size": 116,
+    "minSize": 48,
+    "color": "#fff8f0"
+  },
+  "effects": {
+    "stroke": {
+      "width": 6,
+      "color": "#3a2a4e"
+    },
+    "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 8,
+      "blur": 12.0
+    }
+  },
+  "preserve": "الحلقة المضيئة وشخصية الأنمي يمين الصورة",
+  "needsReview": "لا توجد لوحة مخصصة للاسم: وُضع فوق الدائرة على السماء (يحتاج موافقتك)"
+}

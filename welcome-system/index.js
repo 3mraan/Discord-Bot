@@ -3,6 +3,8 @@ const {
 } = require('discord.js');
 const { createWelcomeCard } = require('../welcome');
 const { createStore, DEFAULT_MESSAGE } = require('./store');
+const { createGallery } = require('./gallery');
+const { getTemplate } = require('../welcome-templates/registry');
 
 const P = PermissionFlagsBits;
 const REQUIRED_PERMISSIONS = [P.ViewChannel, P.SendMessages, P.AttachFiles];
@@ -19,14 +21,17 @@ function formatMessage(template, member) {
     .replace(/\{(user|mention|server|memberCount)\}/g, (_, key) => values[key]).slice(0, 2000);
 }
 
-async function buildPayload(member, template) {
+async function fetchAvatar(member) {
   const url = member.displayAvatarURL({ extension: 'png', size: 1024, forceStatic: true });
   const response = await fetch(url);
   if (!response.ok) throw new Error(`فشل تحميل صورة العضو: ${response.status}`);
-  const card = await createWelcomeCard({
-    avatar: Buffer.from(await response.arrayBuffer()),
-    name: member.displayName || member.user?.username || 'New Member',
-  });
+  return Buffer.from(await response.arrayBuffer());
+}
+
+const memberName = (member) => member.displayName || member.user?.username || 'New Member';
+
+async function buildPayload(member, template, templateId) {
+  const card = await createWelcomeCard({ avatar: await fetchAvatar(member), name: memberName(member), templateId });
   return {
     content: formatMessage(template, member),
     files: [new AttachmentBuilder(card, { name: 'welcome.jpg' })],
@@ -55,6 +60,8 @@ async function validateChannel(guild, channel) {
 }
 
 function createWelcomeHandlers(client, store = createStore()) {
+  const gallery = createGallery({ store, fetchAvatar, memberName });
+
   async function sendWelcome(member, { force = false } = {}) {
     const settings = store.get(member.guild.id);
     if (!force && !settings.enabled) return false;
@@ -69,7 +76,7 @@ function createWelcomeHandlers(client, store = createStore()) {
     }
     try {
       await validateChannel(member.guild, channel);
-      await channel.send(await buildPayload(member, settings.message));
+      await channel.send(await buildPayload(member, settings.message, settings.templateId));
       return true;
     } catch (error) {
       console.warn(`[welcome:${member.guild.id}] تعذر إرسال الترحيب:`, error.message);
@@ -119,16 +126,18 @@ function createWelcomeHandlers(client, store = createStore()) {
           `الحالة: ${settings.enabled ? 'مفعّل' : 'متوقف'}`,
           `الروم: ${settings.channelId ? `<#${settings.channelId}>` : 'غير محددة'}`,
           `النص: ${settings.message || DEFAULT_MESSAGE}`,
+          `القالب: ${getTemplate(settings.templateId).nameAr} (\`${getTemplate(settings.templateId).id}\`)`,
           'المتغيرات: `{user}` الاسم، `{mention}` المنشن، `{server}` اسم السيرفر، `{memberCount}` عدد الأعضاء.',
         ].join('\n').slice(0, 1900));
       }
       if (sub === 'reset') {
         store.reset(guildId);
-        return reply('✅ أُعيدت إعدادات الترحيب الافتراضية: النظام متوقف، ولا توجد روم أو رسالة مخصصة.');
+        return reply('✅ أُعيدت إعدادات الترحيب الافتراضية: النظام متوقف، ولا توجد روم أو رسالة مخصصة، والقالب هو الافتراضي.');
       }
+      if (sub === 'templates') return await gallery.open(interaction);
       if (sub === 'preview') {
         await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-        const payload = await buildPayload(interaction.member, settings.message);
+        const payload = await buildPayload(interaction.member, settings.message, settings.templateId);
         return interaction.editReply({ ...payload, allowedMentions: { parse: [] } });
       }
       if (sub === 'test') {
@@ -137,7 +146,7 @@ function createWelcomeHandlers(client, store = createStore()) {
         const channel = await fetchChannel(guild, settings.channelId);
         if (!channel) throw EXPECTED('روم الترحيب المحفوظة غير موجودة؛ حدّد رومًا جديدة.');
         await validateChannel(guild, channel);
-        await channel.send(await buildPayload(interaction.member, settings.message));
+        await channel.send(await buildPayload(interaction.member, settings.message, settings.templateId));
         return interaction.editReply({ content: `✅ أُرسلت رسالة التجربة إلى <#${channel.id}>.`, allowedMentions: { parse: [] } });
       }
       throw EXPECTED('أمر غير معروف.');
@@ -153,6 +162,7 @@ function createWelcomeHandlers(client, store = createStore()) {
 
   async function onInteraction(interaction) {
     if (interaction.isChatInputCommand?.() && interaction.commandName === 'welcome') return handleCommand(interaction);
+    if (gallery.owns(interaction)) return gallery.onComponent(interaction);
   }
 
   return { sendWelcome, handleCommand, onInteraction, store };

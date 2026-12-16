@@ -43,7 +43,7 @@ test('تعريف أوامر الترحيب يغطي الإعداد والمعا�
   const json = command.toJSON();
   assert.equal(json.name, 'welcome');
   assert.deepEqual(json.options.map((option) => option.name), [
-    'setchannel', 'enable', 'disable', 'message', 'preview', 'test', 'settings', 'reset',
+    'setchannel', 'enable', 'disable', 'message', 'preview', 'test', 'settings', 'reset', 'templates',
   ]);
 });
 
@@ -59,13 +59,13 @@ test('متغيرات رسالة الترحيب تستبدل بالاسم وال�
 test('إعدادات الترحيب معزولة لكل سيرفر وتُحفظ في SQLite', (t) => {
   const store = createStore(':memory:');
   t.after(() => store.close());
-  assert.deepEqual(store.get('guild-a'), { channelId: null, enabled: false, message: null, updatedAt: null });
+  assert.deepEqual(store.get('guild-a'), { channelId: null, enabled: false, message: null, updatedAt: null, templateId: null });
   store.set('guild-a', { channelId: 'channel-a', enabled: true, message: 'مرحبًا {user}' }, 100);
   assert.equal(store.get('guild-a').enabled, true);
   assert.equal(store.get('guild-a').message, 'مرحبًا {user}');
   assert.equal(store.get('guild-b').channelId, null);
   store.reset('guild-a', 200);
-  assert.deepEqual(store.get('guild-a'), { channelId: null, enabled: false, message: null, updatedAt: 200 });
+  assert.deepEqual(store.get('guild-a'), { channelId: null, enabled: false, message: null, updatedAt: 200, templateId: null });
 });
 
 test('أوامر الإعداد تتحقق من صلاحية البوت قبل تشغيل النظام', async (t) => {

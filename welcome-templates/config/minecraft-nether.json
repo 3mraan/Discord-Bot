@@ -1,0 +1,169 @@
+{
+  "id": "minecraft-nether",
+  "order": 8,
+  "name": "Nether Fortress",
+  "nameAr": "قلعة النذر",
+  "category": "minecraft",
+  "image": "assets/templates/minecraft/minecraft-nether.jpg",
+  "sourceFile": "369931732_1797445456652008.jpg",
+  "width": 1344,
+  "height": 756,
+  "avatar": {
+    "centerX": 673,
+    "centerY": 297,
+    "width": 208,
+    "height": 208,
+    "shape": "polygon",
+    "background": "#231d20",
+    "points": [
+      [
+        0.3494,
+        0.0016
+      ],
+      [
+        0.6458,
+        0.0016
+      ],
+      [
+        0.6458,
+        0.0417
+      ],
+      [
+        0.7901,
+        0.0417
+      ],
+      [
+        0.7901,
+        0.1186
+      ],
+      [
+        0.9215,
+        0.1186
+      ],
+      [
+        0.9215,
+        0.258
+      ],
+      [
+        1.0,
+        0.258
+      ],
+      [
+        1.0,
+        0.7196
+      ],
+      [
+        0.9215,
+        0.7196
+      ],
+      [
+        0.9215,
+        0.8574
+      ],
+      [
+        0.7901,
+        0.8574
+      ],
+      [
+        0.7901,
+        0.9503
+      ],
+      [
+        0.6458,
+        0.9503
+      ],
+      [
+        0.6458,
+        0.9936
+      ],
+      [
+        0.3462,
+        0.9936
+      ],
+      [
+        0.3462,
+        0.9503
+      ],
+      [
+        0.2019,
+        0.9503
+      ],
+      [
+        0.2019,
+        0.8574
+      ],
+      [
+        0.0721,
+        0.8574
+      ],
+      [
+        0.0721,
+        0.7196
+      ],
+      [
+        0.0,
+        0.7196
+      ],
+      [
+        0.0,
+        0.258
+      ],
+      [
+        0.0721,
+        0.258
+      ],
+      [
+        0.0721,
+        0.1186
+      ],
+      [
+        0.2019,
+        0.1186
+      ],
+      [
+        0.2019,
+        0.0417
+      ],
+      [
+        0.3494,
+        0.0417
+      ]
+    ]
+  },
+  "username": {
+    "x": 443,
+    "y": 503,
+    "width": 458,
+    "height": 58,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Anonymous Pro",
+      "weight": "Bold",
+      "file": "fonts/templates/AnonymousPro-Bold.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans Mono",
+      "weight": "Bold",
+      "file": "fonts/templates/DejaVuSansMono-Bold.ttf"
+    },
+    "size": 46,
+    "minSize": 24,
+    "color": "#ffffff"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#2a0f3f",
+      "dx": 4,
+      "dy": 4,
+      "blur": 0.0
+    }
+  },
+  "preserve": "إطار الأوبسيديان المكعّب",
+  "needsReview": null
+}

@@ -48,7 +48,7 @@ let cachedDiscordStatus = { fetchedAt: 0, value: null };
 function embed(title, description) {
   const result = new EmbedBuilder().setColor(COLOR).setTitle(String(title).slice(0, 256)).setTimestamp();
   if (description) result.setDescription(String(description).slice(0, 4096));
-  result.setFooter({ text: 'PMC • أدوات السيرفر' });
+  result.setFooter({ text: 'أدوات السيرفر' });
   return result;
 }
 function safeText(value, fallback = 'غير متاح') {

@@ -1,0 +1,55 @@
+{
+  "id": "paper-waves",
+  "order": 15,
+  "name": "Paper Waves",
+  "nameAr": "أمواج ورقية",
+  "category": "general",
+  "image": "assets/templates/general/paper-waves.jpg",
+  "sourceFile": "71287063_1797444869274589.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 748,
+    "centerY": 760,
+    "width": 564,
+    "height": 564,
+    "shape": "circle",
+    "background": "#f0e8d8"
+  },
+  "username": {
+    "x": 1150,
+    "y": 634,
+    "width": 1000,
+    "height": 256,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "DM Sans",
+      "weight": "Bold",
+      "file": "fonts/templates/DMSans-opsz-wght.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold",
+      "file": "fonts/DejaVuSans-Bold.ttf"
+    },
+    "size": 148,
+    "minSize": 48,
+    "color": "#a93f38"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#e0c9a8",
+      "dx": 6,
+      "dy": 8,
+      "blur": 4.0
+    }
+  },
+  "preserve": "حلقات الورق والنباتات يمين اللوحة",
+  "needsReview": null
+}

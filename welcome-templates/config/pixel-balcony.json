@@ -1,0 +1,55 @@
+{
+  "id": "pixel-balcony",
+  "order": 13,
+  "name": "Pixel Balcony",
+  "nameAr": "شرفة البكسل",
+  "category": "general",
+  "image": "assets/templates/general/pixel-balcony.jpg",
+  "sourceFile": "502258841_1797444935157920.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 1344,
+    "centerY": 600,
+    "width": 592,
+    "height": 592,
+    "shape": "circle",
+    "background": "#27214a"
+  },
+  "username": {
+    "x": 824,
+    "y": 1032,
+    "width": 1040,
+    "height": 216,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Anonymous Pro",
+      "weight": "Regular",
+      "file": "fonts/templates/AnonymousPro-Regular.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans Mono",
+      "weight": "Bold",
+      "file": "fonts/templates/DejaVuSansMono-Bold.ttf"
+    },
+    "size": 132,
+    "minSize": 48,
+    "color": "#ffd98a"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#4a1d12",
+      "dx": 10,
+      "dy": 10,
+      "blur": 0.0
+    }
+  },
+  "preserve": "الجوهرة السفلية تتدلى فوق لوحة الاسم",
+  "needsReview": null
+}

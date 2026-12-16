@@ -1,0 +1,50 @@
+{
+  "id": "sky-village-bridges",
+  "order": 2,
+  "name": "Sky Village Bridges",
+  "nameAr": "قرية السحاب - الجسور",
+  "category": "general",
+  "image": "assets/templates/general/sky-village-bridges.jpg",
+  "sourceFile": "134250493_1797444429262399.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 1344,
+    "centerY": 748,
+    "width": 504,
+    "height": 504,
+    "shape": "circle",
+    "background": "#eee4ee"
+  },
+  "username": {
+    "x": 904,
+    "y": 1218,
+    "width": 880,
+    "height": 144,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Comic Relief",
+      "weight": "Bold",
+      "file": "fonts/templates/ComicRelief-Bold.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold",
+      "file": "fonts/DejaVuSans-Bold.ttf"
+    },
+    "size": 104,
+    "minSize": 48,
+    "color": "#5e3a70"
+  },
+  "effects": {
+    "stroke": {
+      "width": 4,
+      "color": "#fff4fb"
+    },
+    "shadow": null
+  },
+  "preserve": "الإطار الذهبي والنجوم الجانبية",
+  "needsReview": null
+}

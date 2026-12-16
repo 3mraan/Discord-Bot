@@ -1,0 +1,55 @@
+{
+  "id": "gothic-cathedral",
+  "order": 22,
+  "name": "Gothic Cathedral",
+  "nameAr": "الكاتدرائية القوطية",
+  "category": "general",
+  "image": "assets/templates/general/gothic-cathedral.jpg",
+  "sourceFile": "986355548_1797444529310514.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 1344,
+    "centerY": 882,
+    "width": 528,
+    "height": 528,
+    "shape": "circle",
+    "background": "#1a2038"
+  },
+  "username": {
+    "x": 754,
+    "y": 1238,
+    "width": 1180,
+    "height": 136,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Caladea",
+      "weight": "Bold",
+      "file": "fonts/templates/Caladea-Bold.ttf"
+    },
+    "arabic": {
+      "family": "FreeSerif",
+      "weight": "Bold",
+      "file": "fonts/templates/FreeSerifBold.ttf"
+    },
+    "size": 96,
+    "minSize": 48,
+    "color": "#e6e9fb"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#6d7cf0",
+      "dx": 0,
+      "dy": 0,
+      "blur": 14.0
+    }
+  },
+  "preserve": "الرصيعة السفلية للإطار تنزل فوق أعلى اللوحة",
+  "needsReview": null
+}

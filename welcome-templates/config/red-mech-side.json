@@ -1,0 +1,55 @@
+{
+  "id": "red-mech-side",
+  "order": 11,
+  "name": "Crimson Mech",
+  "nameAr": "آلي أحمر",
+  "category": "general",
+  "image": "assets/templates/general/red-mech-side.jpg",
+  "sourceFile": "492463829_1797445141009850.jpg",
+  "width": 1344,
+  "height": 756,
+  "avatar": {
+    "centerX": 316,
+    "centerY": 378,
+    "width": 330,
+    "height": 330,
+    "shape": "circle",
+    "background": "#1c1c1e"
+  },
+  "username": {
+    "x": 555,
+    "y": 315,
+    "width": 600,
+    "height": 130,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Roboto",
+      "weight": "Black",
+      "file": "fonts/templates/Roboto-wdth-wght.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold Condensed",
+      "file": "fonts/templates/DejaVuSansCondensed-Bold.ttf"
+    },
+    "size": 80,
+    "minSize": 24,
+    "color": "#ffffff"
+  },
+  "effects": {
+    "stroke": {
+      "width": 2,
+      "color": "#45070b"
+    },
+    "shadow": {
+      "color": "#ff3b46",
+      "dx": 0,
+      "dy": 0,
+      "blur": 10.0
+    }
+  },
+  "preserve": "الحلقة الحمراء وقطع المعدن",
+  "needsReview": null
+}

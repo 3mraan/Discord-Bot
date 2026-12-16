@@ -1,0 +1,55 @@
+{
+  "id": "comic-burst",
+  "order": 3,
+  "name": "Comic Burst",
+  "nameAr": "كوميكس أحمر",
+  "category": "general",
+  "image": "assets/templates/general/comic-burst.jpg",
+  "sourceFile": "172668674_1797445042576655.jpg",
+  "width": 1344,
+  "height": 756,
+  "avatar": {
+    "centerX": 367,
+    "centerY": 379,
+    "width": 392,
+    "height": 392,
+    "shape": "circle",
+    "background": "#f6efe0"
+  },
+  "username": {
+    "x": 665,
+    "y": 290,
+    "width": 520,
+    "height": 160,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Anton",
+      "weight": "Regular",
+      "file": "fonts/templates/Anton-Regular.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold Condensed",
+      "file": "fonts/templates/DejaVuSansCondensed-Bold.ttf"
+    },
+    "size": 104,
+    "minSize": 24,
+    "color": "#17120f"
+  },
+  "effects": {
+    "stroke": {
+      "width": 5,
+      "color": "#ffffff"
+    },
+    "shadow": {
+      "color": "#c9302c",
+      "dx": 5,
+      "dy": 5,
+      "blur": 0.0
+    }
+  },
+  "preserve": "الحلقة السوداء وخطوط الانفجار",
+  "needsReview": null
+}

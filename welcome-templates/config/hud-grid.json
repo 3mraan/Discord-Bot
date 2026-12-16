@@ -1,0 +1,55 @@
+{
+  "id": "hud-grid",
+  "order": 14,
+  "name": "HUD Grid",
+  "nameAr": "شبكة رقمية",
+  "category": "general",
+  "image": "assets/templates/general/hud-grid.jpg",
+  "sourceFile": "503843534_1797445150007678.jpg",
+  "width": 1344,
+  "height": 756,
+  "avatar": {
+    "centerX": 336,
+    "centerY": 378,
+    "width": 328,
+    "height": 328,
+    "shape": "circle",
+    "background": "#090f18"
+  },
+  "username": {
+    "x": 579,
+    "y": 308,
+    "width": 610,
+    "height": 140,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Fira Sans",
+      "weight": "Medium",
+      "file": "fonts/templates/FiraSans-Medium.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans Mono",
+      "weight": "Bold",
+      "file": "fonts/templates/DejaVuSansMono-Bold.ttf"
+    },
+    "size": 76,
+    "minSize": 24,
+    "color": "#d9fff0"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#2ee6a0",
+      "dx": 0,
+      "dy": 0,
+      "blur": 9.0
+    }
+  },
+  "preserve": "المثلثات والحلقات الخارجية",
+  "needsReview": null
+}

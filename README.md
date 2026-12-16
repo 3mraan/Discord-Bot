@@ -1,6 +1,6 @@
-# بوت ترحيب PMC
+# بوت إدارة Discord
 
-1. خط Great Vibes مرفق داخل `fonts/` مع رخصة SIL OFL 1.1 (`fonts/GreatVibes-OFL.txt`)، ومصدره [Google Fonts](https://fonts.google.com/specimen/Great+Vibes).
+1. كل الخطوط مرفقة داخل `fonts/` مع رخصها (`fonts/GreatVibes-OFL.txt` و `fonts/licenses/`).
 2. من Discord Developer Portal > Bot: فعّل **Server Members Intent**.
 3. ادعُ البوت بصلاحيات: View Channel, Send Messages, Attach Files.
 4. انسخ `.env.example` باسم `.env` وضع `DISCORD_TOKEN` فقط؛ إعداد روم الترحيب يتم لكل سيرفر من Discord.
@@ -9,7 +9,13 @@
 تُسجّل أوامر Slash المدمجة عالميًا عند التشغيل، ولا تحتاج إلى إعداد `GUILD_ID`. إذا لم تظهر الأوامر لشخص، يكتب `/sync` داخل سيرفر البوت لإعادة مزامنتها، ثم يعيد فتح قائمة الأوامر.
 
 لإعداد الترحيب استخدم `/welcome setchannel` ثم `/welcome enable`؛ للاختبار استخدم `/welcome preview` أو `/welcome test`.
-لتغيير مكان أو حجم الاسم والصورة: عدّل `CONFIG` في `welcome.js`.
+### قوالب صورة الترحيب
+
+- `/welcome templates` يعرض القوالب حسب الفئة (General / Minecraft)، تختار قالباً فتظهر معاينته بصورتك، ثم «اعتماد». الاختيار محفوظ لكل سيرفر في `data/welcome.db`.
+- لكل قالب ملف مستقل `welcome-templates/config/<id>.json` (الصورة، الدائرة، مساحة الاسم، الخط العربي والإنجليزي، اللون، التأثيرات). الإحداثيات بمقاس الصورة الأصلية.
+- لإضافة قالب: ضع الصورة في `assets/templates/<الفئة>/` وانسخ ملف JSON قريباً منه، وعدّل `id` و `order` والإحداثيات، ثم أعد تشغيل البوت. لنقل قالب لفئة أخرى يكفي تغيير `category`.
+- لتغيير خط: ضع ملفه في `fonts/` وعدّل `font.latin` أو `font.arabic` في ملف القالب.
+- بطاقة المغادرة إعداداتها في `leave/card.js`.
 
 ## نظام الأدوات والمعلومات
 

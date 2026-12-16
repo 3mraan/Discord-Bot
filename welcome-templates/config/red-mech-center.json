@@ -1,0 +1,55 @@
+{
+  "id": "red-mech-center",
+  "order": 21,
+  "name": "Crimson Mech Center",
+  "nameAr": "آلي أحمر - وسط",
+  "category": "general",
+  "image": "assets/templates/general/red-mech-center.jpg",
+  "sourceFile": "972165189_1797445134154496.jpg",
+  "width": 1344,
+  "height": 756,
+  "avatar": {
+    "centerX": 672,
+    "centerY": 307,
+    "width": 336,
+    "height": 336,
+    "shape": "circle",
+    "background": "#18181b"
+  },
+  "username": {
+    "x": 402,
+    "y": 564,
+    "width": 540,
+    "height": 74,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Source Sans 3",
+      "weight": "Black",
+      "file": "fonts/templates/SourceSans3-wght.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold Condensed",
+      "file": "fonts/templates/DejaVuSansCondensed-Bold.ttf"
+    },
+    "size": 54,
+    "minSize": 24,
+    "color": "#ffffff"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#ff3b46",
+      "dx": 0,
+      "dy": 0,
+      "blur": 9.0
+    }
+  },
+  "preserve": "التوهج الأحمر للحلقة",
+  "needsReview": null
+}

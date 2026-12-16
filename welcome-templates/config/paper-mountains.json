@@ -1,0 +1,55 @@
+{
+  "id": "paper-mountains",
+  "order": 10,
+  "name": "Paper Mountains",
+  "nameAr": "جبال ورقية",
+  "category": "general",
+  "image": "assets/templates/general/paper-mountains.jpg",
+  "sourceFile": "39850742_1797444874010521.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 740,
+    "centerY": 756,
+    "width": 540,
+    "height": 540,
+    "shape": "circle",
+    "background": "#efe6d3"
+  },
+  "username": {
+    "x": 1130,
+    "y": 628,
+    "width": 1080,
+    "height": 252,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Poppins",
+      "weight": "Medium",
+      "file": "fonts/templates/Poppins-Medium.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold",
+      "file": "fonts/DejaVuSans-Bold.ttf"
+    },
+    "size": 152,
+    "minSize": 48,
+    "color": "#1f5f6b"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#d9c4a4",
+      "dx": 6,
+      "dy": 8,
+      "blur": 4.0
+    }
+  },
+  "preserve": "حلقات الورق وظلالها",
+  "needsReview": null
+}

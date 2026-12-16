@@ -1,0 +1,55 @@
+{
+  "id": "gothic-moon-side",
+  "order": 5,
+  "name": "Gothic Moon",
+  "nameAr": "قوطي - ضوء القمر",
+  "category": "general",
+  "image": "assets/templates/general/gothic-moon-side.jpg",
+  "sourceFile": "247005422_1797444514320044.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 752,
+    "centerY": 910,
+    "width": 656,
+    "height": 656,
+    "shape": "circle",
+    "background": "#1c1836"
+  },
+  "username": {
+    "x": 1260,
+    "y": 972,
+    "width": 1000,
+    "height": 240,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Crimson Text",
+      "weight": "Bold",
+      "file": "fonts/templates/CrimsonText-Bold.ttf"
+    },
+    "arabic": {
+      "family": "FreeSerif",
+      "weight": "Bold",
+      "file": "fonts/templates/FreeSerifBold.ttf"
+    },
+    "size": 140,
+    "minSize": 48,
+    "color": "#e9e6fa"
+  },
+  "effects": {
+    "stroke": {
+      "width": 4,
+      "color": "#1a1630"
+    },
+    "shadow": {
+      "color": "#8b7cf0",
+      "dx": 0,
+      "dy": 0,
+      "blur": 18.0
+    }
+  },
+  "preserve": "الإطار الفضي المزخرف والجواهر الأربع",
+  "needsReview": null
+}

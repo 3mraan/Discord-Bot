@@ -1,0 +1,55 @@
+{
+  "id": "hud-violet",
+  "order": 12,
+  "name": "HUD Violet",
+  "nameAr": "واجهة بنفسجية",
+  "category": "general",
+  "image": "assets/templates/general/hud-violet.jpg",
+  "sourceFile": "496389550_1797445156895447.jpg",
+  "width": 1344,
+  "height": 756,
+  "avatar": {
+    "centerX": 388,
+    "centerY": 378,
+    "width": 266,
+    "height": 266,
+    "shape": "circle",
+    "background": "#000000"
+  },
+  "username": {
+    "x": 612,
+    "y": 309,
+    "width": 500,
+    "height": 140,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Fira Sans",
+      "weight": "ExtraBold",
+      "file": "fonts/templates/FiraSans-ExtraBold.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans Mono",
+      "weight": "Bold",
+      "file": "fonts/templates/DejaVuSansMono-Bold.ttf"
+    },
+    "size": 76,
+    "minSize": 24,
+    "color": "#8dffb0"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#9333ea",
+      "dx": 0,
+      "dy": 0,
+      "blur": 9.0
+    }
+  },
+  "preserve": "علامات التصويب حول الدائرة",
+  "needsReview": null
+}

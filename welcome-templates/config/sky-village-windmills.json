@@ -1,0 +1,50 @@
+{
+  "id": "sky-village-windmills",
+  "order": 7,
+  "name": "Sky Village Windmills",
+  "nameAr": "قرية السحاب - الطواحين",
+  "category": "general",
+  "image": "assets/templates/general/sky-village-windmills.jpg",
+  "sourceFile": "368230500_1797444439847407.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 1344,
+    "centerY": 634,
+    "width": 620,
+    "height": 620,
+    "shape": "circle",
+    "background": "#efe6e4"
+  },
+  "username": {
+    "x": 964,
+    "y": 1196,
+    "width": 760,
+    "height": 124,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Poppins",
+      "weight": "Bold",
+      "file": "fonts/templates/Poppins-Bold.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold",
+      "file": "fonts/DejaVuSans-Bold.ttf"
+    },
+    "size": 88,
+    "minSize": 48,
+    "color": "#5a4a86"
+  },
+  "effects": {
+    "stroke": {
+      "width": 4,
+      "color": "#fffaf0"
+    },
+    "shadow": null
+  },
+  "preserve": "الإطار الأزرق والكريستالات",
+  "needsReview": null
+}

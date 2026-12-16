@@ -1,0 +1,55 @@
+{
+  "id": "gold-lines-center",
+  "order": 20,
+  "name": "Gold Emblem",
+  "nameAr": "شعار ذهبي",
+  "category": "general",
+  "image": "assets/templates/general/gold-lines-center.jpg",
+  "sourceFile": "882579240_1797444814079912.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 1344,
+    "centerY": 560,
+    "width": 588,
+    "height": 588,
+    "shape": "circle",
+    "background": "#141416"
+  },
+  "username": {
+    "x": 664,
+    "y": 1042,
+    "width": 1360,
+    "height": 224,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Gelasio",
+      "weight": "SemiBold",
+      "file": "fonts/templates/Gelasio-wght.ttf"
+    },
+    "arabic": {
+      "family": "FreeSerif",
+      "weight": "Bold",
+      "file": "fonts/templates/FreeSerifBold.ttf"
+    },
+    "size": 140,
+    "minSize": 48,
+    "color": "#ecd4a6"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 8,
+      "blur": 10.0
+    }
+  },
+  "preserve": "الزخرفة الذهبية حول الدائرة",
+  "needsReview": null
+}

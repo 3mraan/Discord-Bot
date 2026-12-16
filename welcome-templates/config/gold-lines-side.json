@@ -1,0 +1,55 @@
+{
+  "id": "gold-lines-side",
+  "order": 16,
+  "name": "Gold Lines",
+  "nameAr": "خطوط ذهبية - جانبي",
+  "category": "general",
+  "image": "assets/templates/general/gold-lines-side.jpg",
+  "sourceFile": "782355947_1797444798932174.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 622,
+    "centerY": 756,
+    "width": 712,
+    "height": 712,
+    "shape": "circle",
+    "background": "#1f1f1f"
+  },
+  "username": {
+    "x": 1090,
+    "y": 586,
+    "width": 1280,
+    "height": 340,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Cardo",
+      "weight": "Regular",
+      "file": "fonts/templates/Cardo-Regular.ttf"
+    },
+    "arabic": {
+      "family": "FreeSerif",
+      "weight": "Bold",
+      "file": "fonts/templates/FreeSerifBold.ttf"
+    },
+    "size": 180,
+    "minSize": 48,
+    "color": "#ecd4a6"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#000000",
+      "dx": 0,
+      "dy": 8,
+      "blur": 10.0
+    }
+  },
+  "preserve": "الحلقة الذهبية",
+  "needsReview": null
+}

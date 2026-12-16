@@ -1,0 +1,55 @@
+{
+  "id": "pixel-castle",
+  "order": 18,
+  "name": "Pixel Castle",
+  "nameAr": "قلعة البكسل",
+  "category": "general",
+  "image": "assets/templates/general/pixel-castle.jpg",
+  "sourceFile": "832042726_1797444924475768.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 594,
+    "centerY": 570,
+    "width": 560,
+    "height": 560,
+    "shape": "circle",
+    "background": "#312d4e"
+  },
+  "username": {
+    "x": 204,
+    "y": 1074,
+    "width": 776,
+    "height": 208,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Bitter",
+      "weight": "Bold",
+      "file": "fonts/templates/Bitter-wght.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans Mono",
+      "weight": "Bold",
+      "file": "fonts/templates/DejaVuSansMono-Bold.ttf"
+    },
+    "size": 104,
+    "minSize": 48,
+    "color": "#c4f7ee"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#0b0d18",
+      "dx": 8,
+      "dy": 8,
+      "blur": 0.0
+    }
+  },
+  "preserve": "الجواهر الفيروزية حول الإطار",
+  "needsReview": null
+}

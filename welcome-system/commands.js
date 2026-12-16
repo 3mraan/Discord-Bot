@@ -16,6 +16,9 @@ const command = new SlashCommandBuilder()
   .addSubcommand((sub) => sub.setName('preview').setDescription('معاينة خاصة لرسالة الترحيب وصورتها'))
   .addSubcommand((sub) => sub.setName('test').setDescription('إرسال رسالة تجريبية إلى روم الترحيب'))
   .addSubcommand((sub) => sub.setName('settings').setDescription('عرض إعدادات الترحيب الحالية'))
-  .addSubcommand((sub) => sub.setName('reset').setDescription('إعادة إعدادات الترحيب الافتراضية'));
+  .addSubcommand((sub) => sub.setName('reset').setDescription('إعادة إعدادات الترحيب الافتراضية'))
+  .addSubcommand((sub) => sub.setName('templates').setDescription('عرض قوالب صورة الترحيب ومعاينتها واختيار واحد')
+    .addStringOption((option) => option.setName('category').setDescription('فئة القوالب')
+      .addChoices({ name: 'General', value: 'general' }, { name: 'Minecraft', value: 'minecraft' })));
 
 module.exports = { command };

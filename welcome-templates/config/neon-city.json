@@ -1,0 +1,55 @@
+{
+  "id": "neon-city",
+  "order": 4,
+  "name": "Neon City",
+  "nameAr": "مدينة النيون",
+  "category": "general",
+  "image": "assets/templates/general/neon-city.jpg",
+  "sourceFile": "235361406_1797444579783833.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 1344,
+    "centerY": 634,
+    "width": 580,
+    "height": 580,
+    "shape": "circle",
+    "background": "#1b2236"
+  },
+  "username": {
+    "x": 914,
+    "y": 1090,
+    "width": 860,
+    "height": 124,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Montserrat",
+      "weight": "Bold",
+      "file": "fonts/templates/Montserrat-wght.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold",
+      "file": "fonts/DejaVuSans-Bold.ttf"
+    },
+    "size": 92,
+    "minSize": 48,
+    "color": "#eafcff"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#22d3ee",
+      "dx": 0,
+      "dy": 0,
+      "blur": 16.0
+    }
+  },
+  "preserve": "حلقات النيون وعلامات القياس",
+  "needsReview": null
+}

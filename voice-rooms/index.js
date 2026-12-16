@@ -14,6 +14,8 @@ const isMissing = (error) => Number(error?.code) === 10003 || error?.status === 
 const fetchChannel = (guild, id) => id ? guild.channels.fetch(id).catch((error) => isMissing(error) ? null : Promise.reject(error)) : Promise.resolve(null);
 const displayName = (member) => member?.displayName || member?.user?.globalName || member?.user?.username || 'عضو';
 
+// يقبل العلامة القديمة أيضاً حتى لا تضيع الرومات المؤقتة المفتوحة أثناء التحديث
+const TEMP_TOPIC = /^(?:pmc-)?temp-voice:v1:/;
 function createVoiceHandlers(store = createStore(), { log = async () => false, clock = Date.now } = {}) {
   const queues = new Map();
   const serial = (key, fn) => {
@@ -137,7 +139,7 @@ function createVoiceHandlers(store = createStore(), { log = async () => false, c
       try {
         channel = await guild.channels.create({
           name: roomName(config.defaultName, member), type: ChannelType.GuildVoice,
-          parent: category.id, bitrate, userLimit: 0, topic: `pmc-temp-voice:v1:${member.id}`,
+          parent: category.id, bitrate, userLimit: 0, topic: `temp-voice:v1:${member.id}`,
           permissionOverwrites: [
             { id: guild.id, type: OverwriteType.Role, allow: [P.ViewChannel, P.Connect] },
             { id: bot.id, type: OverwriteType.Member, allow: [P.ViewChannel, P.Connect, P.ManageChannels, P.MoveMembers] },
@@ -221,8 +223,8 @@ function createVoiceHandlers(store = createStore(), { log = async () => false, c
     }
     const channels = await guild.channels.fetch().catch(() => guild.channels.cache) || guild.channels.cache;
     for (const channel of channels.values()) {
-      if (!channel || channel.type !== ChannelType.GuildVoice || !channel.topic?.startsWith('pmc-temp-voice:v1:') || store.getRoom(guild.id, channel.id)) continue;
-      const markedOwner = channel.topic.slice('pmc-temp-voice:v1:'.length);
+      if (!channel || channel.type !== ChannelType.GuildVoice || !TEMP_TOPIC.test(channel.topic || '') || store.getRoom(guild.id, channel.id)) continue;
+      const markedOwner = channel.topic.replace(TEMP_TOPIC, '');
       const occupants = [...(channel.members?.values?.() || [])];
       if (!occupants.length) {
         await channel.delete('تنظيف روم مؤقتة يتيمة بعد إعادة التشغيل').catch(() => {});

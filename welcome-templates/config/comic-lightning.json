@@ -1,0 +1,56 @@
+{
+  "id": "comic-lightning",
+  "order": 19,
+  "name": "Comic Lightning",
+  "nameAr": "كوميكس البرق",
+  "category": "general",
+  "image": "assets/templates/general/comic-lightning.jpg",
+  "sourceFile": "879183704_1797445056946775.jpg",
+  "width": 1344,
+  "height": 756,
+  "avatar": {
+    "centerX": 303,
+    "centerY": 378,
+    "width": 398,
+    "height": 398,
+    "shape": "circle",
+    "background": "#f7ead8"
+  },
+  "username": {
+    "x": 590,
+    "y": 277,
+    "width": 590,
+    "height": 180,
+    "align": "center",
+    "rotate": -5
+  },
+  "font": {
+    "latin": {
+      "family": "Archivo Black",
+      "weight": "Regular",
+      "file": "fonts/templates/ArchivoBlack-Regular.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold Condensed",
+      "file": "fonts/templates/DejaVuSansCondensed-Bold.ttf"
+    },
+    "size": 100,
+    "minSize": 24,
+    "color": "#15100e"
+  },
+  "effects": {
+    "stroke": {
+      "width": 5,
+      "color": "#ffffff"
+    },
+    "shadow": {
+      "color": "#2274b5",
+      "dx": 6,
+      "dy": 6,
+      "blur": 0.0
+    }
+  },
+  "preserve": "الحلقة المزدوجة؛ لوحة الاسم مائلة",
+  "needsReview": null
+}

@@ -1,0 +1,55 @@
+{
+  "id": "deep-space",
+  "order": 9,
+  "name": "Deep Space",
+  "nameAr": "الفضاء العميق",
+  "category": "general",
+  "image": "assets/templates/general/deep-space.jpg",
+  "sourceFile": "374363206_1797444989090544.jpg",
+  "width": 2688,
+  "height": 1512,
+  "avatar": {
+    "centerX": 1344,
+    "centerY": 650,
+    "width": 636,
+    "height": 636,
+    "shape": "circle",
+    "background": "#141a2c"
+  },
+  "username": {
+    "x": 944,
+    "y": 1138,
+    "width": 800,
+    "height": 128,
+    "align": "center"
+  },
+  "font": {
+    "latin": {
+      "family": "Open Sans",
+      "weight": "ExtraBold",
+      "file": "fonts/templates/OpenSans-wdth-wght.ttf"
+    },
+    "arabic": {
+      "family": "DejaVu Sans",
+      "weight": "Bold",
+      "file": "fonts/DejaVuSans-Bold.ttf"
+    },
+    "size": 88,
+    "minSize": 48,
+    "color": "#dff6ff"
+  },
+  "effects": {
+    "stroke": {
+      "width": 0,
+      "color": "#000000"
+    },
+    "shadow": {
+      "color": "#38bdf8",
+      "dx": 0,
+      "dy": 0,
+      "blur": 16.0
+    }
+  },
+  "preserve": "حلقات المدار والتوهج",
+  "needsReview": null
+}
